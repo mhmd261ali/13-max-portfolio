@@ -3,8 +3,8 @@ export const company = {
   name: "ماكس",
   logo: "",
   monogram: "13",
-  phone: "",
-  whatsapp: "",
+  phone: "+96176642283",
+  whatsapp: "+96176642283",
   orderUrl: "",
   colors: {
     ink: "#172b28",
