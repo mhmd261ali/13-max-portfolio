@@ -46,3 +46,4 @@ export function journeyPosition(progress) {
       ? 0.08
       : 0.08 + 0.88 * ease(0.32, 0.79, progress);
 }
+
