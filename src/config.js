@@ -1,6 +1,6 @@
 // Replace these temporary brand values with the company's approved identity.
 export const company = {
-  name: "ماكس",
+  name: "GO13",
   logo: "",
   monogram: "13",
   phone: "+96176642283",

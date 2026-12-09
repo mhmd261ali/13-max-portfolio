@@ -14,6 +14,7 @@
 [dir=rtl] h1,[dir=rtl] h2{letter-spacing:0;line-height:1.5}
 [dir=rtl] h1{font-size:clamp(44px,6vw,90px)}
 [dir=rtl] .brand,[dir=rtl] .eyebrow,[dir=rtl] .landing-bottom,[dir=rtl] footer,[dir=rtl] .progress{letter-spacing:0}
+.wordmark{display:inline-flex;align-items:center;gap:4px}
 [dir=rtl] .monogram{letter-spacing:0;padding:0;font-size:25px}
 [dir=rtl] .landing{background:linear-gradient(270deg,#f4f3ec 0%,#f4f3ece8 35%,#f4f3ec00 75%)}
 [dir=rtl] .intro{line-height:1.9}

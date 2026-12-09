@@ -3,7 +3,16 @@ import { company } from './config.js';
 
 const root = document.documentElement;
 Object.entries(company.colors).forEach(([key, value]) => root.style.setProperty(`--${key}`, value));
-const logo = () => company.logo ? `<img src="${company.logo}" alt="${company.name}">` : `<span class="monogram">${company.monogram}</span><span>${company.name}</span>`;
+document.title = `${company.name} | ${document.title}`;
+const logo = () => {
+  if (company.logo) return `<img src="${company.logo}" alt="${company.name}">`;
+
+  const { name, monogram } = company;
+  const lettering = monogram && name.endsWith(monogram)
+    ? `${name.slice(0, -monogram.length)}<span class="monogram">${monogram}</span>`
+    : name;
+  return `<span class="wordmark" lang="en" dir="ltr">${lettering}</span>`;
+};
 document.querySelector('#app').innerHTML = `
   <div class="world" aria-hidden="true"><img class="still" src="/world.svg" alt=""><div id="scene"></div></div>
   <header><a class="brand" href="#" aria-label="الرئيسية">${logo()}</a><a class="header-order" href="#contact">اطلب خدمة توصيل <span class="tiny-mark">↗</span></a></header>
@@ -12,7 +21,7 @@ document.querySelector('#app').innerHTML = `
     <section class="chapter pickup" aria-label="استلام الطلب"><div class="caption"><p class="eyebrow">المحطة الأولى</p><h2>جبنالك كل غراضك</h2><p>طلبك صار بالطريق.</p></div></section>
     <section class="chapter road" aria-label="في الطريق"><div class="caption"><p class="eyebrow">منعرف كل طريق</p><h2>سرعة وثقة<br><em>من منطقتك.</em></h2></div></section>
     <section class="chapter delivery" aria-label="توصيل الطلب"><div class="caption"><p class="eyebrow">للمكان اللي بدّك ياه</p><h2>وصل الطلب<br>لبابك.</h2></div></section>
-    <section class="final" id="contact"><div class="final-card"><a class="brand" href="#">${logo()}</a><p class="eyebrow">كل مشوار بيبلّش معك</p><h2>يلا،<br><em>ننطلق.</em></h2><div class="actions"><a class="button primary" data-action="order">اطلب الآن <span>+</span></a><a class="button secondary" data-action="whatsapp">واتساب</a></div><p id="contact-note" role="status" hidden>نعمل على تحديث معلومات التواصل. يرجى المحاولة لاحقًا.</p></div><footer><span>${company.name} © ${new Date().getFullYear()}</span><span>دراجة واحدة. مشوار واحد.</span><a href="#">العودة للبداية ↑</a></footer></section>
+    <section class="final" id="contact"><div class="final-card"><a class="brand" href="#">${logo()}</a><p class="eyebrow">كل مشوار بيبلّش معك</p><h2>يلا،<br><em>ننطلق.</em></h2><div class="actions"><a class="button primary" data-action="order">اطلب الآن <span>+</span></a><a class="button secondary" data-action="whatsapp">واتساب</a></div><p id="contact-note" role="status" hidden>نعمل على تحديث معلومات التواصل. يرجى المحاولة لاحقًا.</p></div><footer><span><bdi lang="en" dir="ltr">${company.name}</bdi> © ${new Date().getFullYear()}</span><span>دراجة واحدة. مشوار واحد.</span><a href="#">العودة للبداية ↑</a></footer></section>
   </main><aside class="progress" aria-label="تقدّم المشوار"><span id="stage">البداية</span><div class="progress-track"><div id="progress-fill"></div></div><span id="percent">00</span></aside>`;
 
 const numbers = value => value.replace(/[^\d+]/g, '');
